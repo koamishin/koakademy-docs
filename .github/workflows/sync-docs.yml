@@ -1,0 +1,77 @@
+name: Propose canonical docs update
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: canonical-docs-sync
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.pin.outputs.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.23.4
+          cache: npm
+      - name: Detect canonical input changes
+        id: pin
+        run: |
+          set -euo pipefail
+          npm run docs:sync
+          if ! git diff --quiet -- docs-source.json; then
+            echo "sha=$(node -p 'JSON.parse(require("node:fs").readFileSync("docs-source.json", "utf8")).commit')" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.pin.outputs.sha != ''
+        run: npm ci
+      - if: steps.pin.outputs.sha != ''
+        run: npm run docs:test
+      - if: steps.pin.outputs.sha != ''
+        run: npm run build
+
+  propose:
+    needs: verify
+    if: needs.verify.outputs.sha != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Open review PR for the validated pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ needs.verify.outputs.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          branch="chore/sync-canonical-docs-${SOURCE_SHA:0:12}"
+          if [ "$(gh pr list --state open --head "$branch" --json number --jq length)" != "0" ]; then
+            echo "A review PR already exists for this source commit."
+            exit 0
+          fi
+          node --input-type=module -e 'import fs from "node:fs"; const file="docs-source.json"; const pin=JSON.parse(fs.readFileSync(file,"utf8")); pin.commit=process.env.SOURCE_SHA; fs.writeFileSync(file,JSON.stringify(pin,null,2)+"\n")'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add docs-source.json
+          git commit -m "docs: sync canonical source ${SOURCE_SHA:0:12}"
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base main --head "$branch" \
+            --title "docs: update canonical source to ${SOURCE_SHA:0:12}" \
+            --body "Pins native docs to $SOURCE_SHA. The read-only job built and checked this source in run https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}. Review it before merging. If token-created PR events are suppressed, dispatch Build and verify website on the PR branch."

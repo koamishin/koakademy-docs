@@ -8,13 +8,14 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/canonical-docs.mjs build",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{ts,tsx,astro}\"",
     "typecheck": "astro check",
-    "docs:sync": "node scripts/sync-from-koakademy.mjs"
+    "docs:sync": "node scripts/canonical-docs.mjs sync",
+    "docs:test": "node --test scripts/legacy-docs.test.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^5",
