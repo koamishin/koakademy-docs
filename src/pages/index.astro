@@ -4,6 +4,8 @@ import Seal from "@/components/Seal.astro"
 import ThemeToggle from "@/components/ThemeToggle.astro"
 
 const github = "https://github.com/yukazakiri/koakademy"
+const mobile = "https://github.com/koamishin/koakademy-mobile"
+const desktop = "https://github.com/koamishin/koakademy-desktop"
 ---
 
 <Layout>
@@ -35,8 +37,9 @@ const github = "https://github.com/yukazakiri/koakademy"
           >
           <a href="#portals" class="transition-colors hover:text-ink">Portals</a
           >
-          <a href="#stack" class="transition-colors hover:text-ink">Stack</a>
-          <a href="/koakademy/" class="transition-colors hover:text-ink">Docs</a>
+          <a href="#try" class="transition-colors hover:text-ink">Try it</a>
+          <a href="/koakademy/" class="transition-colors hover:text-ink">Docs</a
+          >
         </div>
 
         <div class="flex items-center gap-2.5">
@@ -88,7 +91,7 @@ const github = "https://github.com/yukazakiri/koakademy"
           >Enrollment</a
         >
         <a href="#portals" class="transition-colors hover:text-ink">Portals</a>
-        <a href="#stack" class="transition-colors hover:text-ink">Stack</a>
+        <a href="#try" class="transition-colors hover:text-ink">Try it</a>
         <a href="/koakademy/" class="transition-colors hover:text-ink">Docs</a>
       </div>
     </nav>
@@ -125,9 +128,10 @@ const github = "https://github.com/yukazakiri/koakademy"
               class="reveal mt-6 max-w-xl text-[16px] leading-relaxed text-ink-soft md:text-[17px]"
               style="--d:180ms"
             >
-              KoAkademy is an open-source, self-hosted student information system — enrollment,
-              academics, finance, and role-based portals — that runs on infrastructure
-              you choose. Beta software; evaluate with sample data first.
+              KoAkademy is an open-source, self-hosted student information
+              system — enrollment, academics, finance, and role-based portals —
+              that runs on infrastructure you choose. Beta software; evaluate
+              with sample data first.
             </p>
 
             <div
@@ -152,10 +156,16 @@ const github = "https://github.com/yukazakiri/koakademy"
                 </svg>
               </a>
               <a
-                href="/koakademy/"
+                href="#try"
                 class="inline-flex items-center gap-2 rounded-lg border border-ink/15 bg-paper-2/70 px-5 py-3 text-[14px] font-medium text-ink transition-colors hover:border-ink/30 hover:bg-paper-2"
               >
-                Explore documentation
+                Try the Android preview
+              </a>
+              <a
+                href="/koakademy/"
+                class="px-2 py-3 text-[14px] font-medium text-ink-soft underline underline-offset-4 hover:text-ink"
+              >
+                Documentation
               </a>
             </div>
 
@@ -185,27 +195,35 @@ const github = "https://github.com/yukazakiri/koakademy"
                 <h2
                   class="opsz-40 mt-2 font-display text-[clamp(1.55rem,2.5vw,2rem)] leading-[1.05] font-medium tracking-[-0.025em]"
                 >
-                  Download the installer.
+                  Choose how to install.
                 </h2>
               </div>
 
               <div class="min-w-0 self-end">
-                <div class="relative mt-5 border-y border-ink/20 py-3">
-                  <button
-                    type="button"
-                    class="install-copy absolute top-0 right-0 font-mono text-[10px] font-medium tracking-[0.12em] text-brass-deep uppercase transition hover:text-ink"
-                    aria-label="Copy the install command">Copy</button
+                <p class="text-[14px] leading-relaxed text-ink-soft">
+                  The production installation guide explains the release assets
+                  and supported Docker deployment. Check that your chosen
+                  release includes the installer and checksum before
+                  downloading. For evaluation, use an isolated environment and
+                  sample data.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-3">
+                  <a
+                    href="/koakademy/self-hosting/installation/"
+                    class="rounded-lg bg-ink px-4 py-2.5 text-[13px] font-medium text-paper hover:bg-ink/85"
+                    >Installation guide</a
                   >
-                  <div class="install-panel">
-                    <pre
-                      class="overflow-x-auto pr-12 text-left font-mono text-[12px] leading-relaxed whitespace-nowrap"><span class="text-brass-deep" aria-hidden="true">$ </span><code class="language-bash">curl -fSLo install.sh https://github.com/yukazakiri/koakademy/releases/latest/download/install.sh</code></pre>
-                  </div>
+                  <a
+                    href={`${github}/releases`}
+                    class="rounded-lg border border-line px-4 py-2.5 text-[13px] font-medium text-ink hover:border-ink/30"
+                    >Browse server releases</a
+                  >
+                  <a
+                    href={`${github}#try-koakademy-locally`}
+                    class="px-2 py-2.5 text-[13px] font-medium text-ink underline underline-offset-4"
+                    >Try locally</a
+                  >
                 </div>
-                <a
-                  href="/koakademy/self-hosting/installation/"
-                  class="mt-3 inline-flex font-mono text-[9.5px] tracking-[0.13em] text-brass-deep uppercase transition hover:text-ink"
-                  >Review the script and follow the install guide →</a
-                >
               </div>
             </div>
           </section>
@@ -329,7 +347,8 @@ const github = "https://github.com/yukazakiri/koakademy"
             Core workflows included
           </h3>
           <p class="mt-1.5 text-[13.5px] leading-relaxed text-ink-soft">
-            Core enrollment, finance and portals are included; licensed capabilities are separate.
+            Core enrollment, finance and portals are included; licensed
+            capabilities are separate.
           </p>
         </div>
         <div class="lg:border-l lg:border-line lg:px-8">
@@ -353,6 +372,157 @@ const github = "https://github.com/yukazakiri/koakademy"
           <p class="mt-1.5 text-[13.5px] leading-relaxed text-ink-soft">
             The system of record stays open.
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TRY THE ECOSYSTEM ============================== -->
+    <section id="try" class="scroll-mt-24 border-b border-line bg-paper-2/35">
+      <div class="mx-auto max-w-6xl px-6 py-20 md:py-24">
+        <div
+          class="reveal grid items-center gap-10 lg:grid-cols-[1fr_0.9fr] lg:gap-16"
+        >
+          <div>
+            <p
+              class="font-mono text-[11px] font-medium tracking-[0.24em] text-brass-deep uppercase"
+            >
+              Explore before you install
+            </p>
+            <h2
+              class="opsz-40 mt-4 font-display text-[clamp(2rem,4vw,2.9rem)] leading-[1.1] font-medium tracking-[-0.01em] text-balance"
+            >
+              A campus in your pocket.
+            </h2>
+            <p
+              class="mt-5 max-w-lg text-[15.5px] leading-relaxed text-ink-soft"
+            >
+              KoAkademy Mobile connects students and faculty to their
+              institution’s server. No school server or account? Try its
+              built-in preview campus with fictional student and faculty data
+              instead.
+            </p>
+            <ol
+              class="mt-6 list-decimal space-y-2 pl-5 text-[14px] leading-relaxed text-ink-soft"
+            >
+              <li>
+                Download the official Android APK from GitHub Releases (Android
+                11 or newer).
+              </li>
+              <li>
+                Open the app and choose <strong class="text-ink"
+                  >Continue with built-in preview campus</strong
+                >.
+              </li>
+              <li>
+                Use a <a
+                  href={`${mobile}#preview-demo-accounts-when-not-connected-to-a-live-server`}
+                  class="font-medium text-ink underline underline-offset-4"
+                  >preview student or faculty account</a
+                > to explore schedules, grades and classes.
+              </li>
+            </ol>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={`${mobile}/releases/latest`}
+                class="inline-flex items-center rounded-lg bg-ink px-5 py-3 text-[14px] font-medium text-paper transition hover:bg-ink/85"
+                >Download for Android</a
+              >
+              <a
+                href={mobile}
+                class="inline-flex items-center rounded-lg border border-line px-5 py-3 text-[14px] font-medium text-ink transition hover:border-ink/30"
+                >Mobile source code</a
+              >
+            </div>
+            <p class="mt-4 text-[12px] leading-relaxed text-ink-soft">
+              The preview is bundled in the Android app, not a live school
+              portal. Install only the APK from the official release; F-Droid
+              inclusion is not yet approved.
+            </p>
+          </div>
+          <figure class="mx-auto w-full max-w-sm">
+            <div
+              class="grid grid-cols-2 gap-3 rounded-2xl border border-line bg-paper p-3 shadow-[0_16px_32px_-24px_rgba(26,42,33,0.35)] sm:gap-4 sm:p-4"
+            >
+              <div class="min-w-0">
+                <img
+                  src="/screenshots/mobile/student-home.webp"
+                  alt="KoAkademy Mobile student preview home showing the schedule and academic overview"
+                  width="420"
+                  height="933"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-auto w-full rounded-xl border border-line"
+                />
+                <p
+                  class="mt-2 text-center text-[12px] font-medium text-ink-soft"
+                >
+                  Student
+                </p>
+              </div>
+              <div class="min-w-0">
+                <img
+                  src="/screenshots/mobile/faculty-home.webp"
+                  alt="KoAkademy Mobile faculty preview home showing classes and teaching tasks"
+                  width="420"
+                  height="933"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-auto w-full rounded-xl border border-line"
+                />
+                <p
+                  class="mt-2 text-center text-[12px] font-medium text-ink-soft"
+                >
+                  Faculty
+                </p>
+              </div>
+            </div>
+            <figcaption class="mt-3 text-center text-[12px] text-ink-soft">
+              Actual Android v0.5.35 screenshots using synthetic preview data.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="reveal mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="rounded-xl border border-line bg-paper p-6">
+            <h3 class="font-display text-xl font-medium">Host the server</h3>
+            <p class="mt-3 text-[14px] leading-relaxed text-ink-soft">
+              Evaluate enrollment, academics and finance using sample data on
+              your own infrastructure.
+            </p>
+            <a
+              href="/koakademy/self-hosting/installation/"
+              class="mt-4 inline-block font-medium text-ink underline underline-offset-4"
+              >Installation guide →</a
+            >
+          </article>
+          <article class="rounded-xl border border-line bg-paper p-6">
+            <h3 class="font-display text-xl font-medium">Work on Windows</h3>
+            <p class="mt-3 text-[14px] leading-relaxed text-ink-soft">
+              The native desktop client connects authorized administrative staff
+              to a compatible KoAkademy server.
+            </p>
+            <a
+              href={`${desktop}/releases/latest`}
+              class="mt-4 inline-block font-medium text-ink underline underline-offset-4"
+              >Desktop releases →</a
+            >
+          </article>
+          <article class="rounded-xl border border-line bg-paper p-6">
+            <h3 class="font-display text-xl font-medium">Build with us</h3>
+            <p class="mt-3 text-[14px] leading-relaxed text-ink-soft">
+              Test a setup, improve a guide, contribute code or share feedback
+              about your institution’s workflows.
+            </p>
+            <a
+              href={`${github}/blob/master/CONTRIBUTING.md`}
+              class="mt-4 inline-block font-medium text-ink underline underline-offset-4"
+              >Contributing guide →</a
+            >
+            <a
+              href={`${github}/discussions`}
+              class="mt-2 block font-medium text-ink underline underline-offset-4"
+              >GitHub discussions →</a
+            >
+          </article>
         </div>
       </div>
     </section>
@@ -538,7 +708,8 @@ const github = "https://github.com/yukazakiri/koakademy"
             </h3>
             <p class="mt-2 text-[14px] leading-relaxed text-ink-soft">
               Library, inventory, cashier, student medical records,
-              announcements, notifications, Forms and Online Resources — subject to activation and permissions.
+              announcements, notifications, Forms and Online Resources — subject
+              to activation and permissions.
             </p>
           </article>
 
@@ -1349,7 +1520,8 @@ const github = "https://github.com/yukazakiri/koakademy"
               <div>
                 <p class="text-[15px] font-medium">Core workflows included</p>
                 <p class="mt-1 text-[13px] leading-relaxed text-ink-soft">
-                  Enrollment, finance and portals ship with the core. Enterprise capabilities may require a license.
+                  Enrollment, finance and portals ship with the core. Enterprise
+                  capabilities may require a license.
                 </p>
               </div>
             </div>
@@ -1475,10 +1647,10 @@ const github = "https://github.com/yukazakiri/koakademy"
             </p>
             <div class="mt-9 flex flex-wrap gap-3">
               <a
-                href={github}
+                href={`${github}/releases`}
                 class="inline-flex items-center gap-2 rounded-lg bg-paper px-5 py-3 text-[14px] font-medium text-ink transition hover:-translate-y-px hover:bg-brass-soft"
               >
-                Get the installer
+                Browse server releases
                 <svg
                   viewBox="0 0 24 24"
                   width="14"
@@ -1501,7 +1673,7 @@ const github = "https://github.com/yukazakiri/koakademy"
             <p
               class="mt-7 font-mono text-[11px] tracking-[0.2em] text-paper/65 uppercase"
             >
-              Linux &amp; Windows installers · beta — evaluate in staging
+              Linux server installer · beta — evaluate in staging
             </p>
           </div>
         </div>
@@ -1566,6 +1738,18 @@ const github = "https://github.com/yukazakiri/koakademy"
                 class="text-ink-soft transition-colors hover:text-ink"
                 >Optional modules</a
               >
+            </li>
+            <li>
+              <a
+                href="#try"
+                class="text-ink-soft transition-colors hover:text-ink"
+                >Try the Android preview</a>
+            </li>
+            <li>
+              <a
+                href={`${desktop}/releases/latest`}
+                class="text-ink-soft transition-colors hover:text-ink"
+                >Windows desktop</a>
             </li>
           </ul>
         </nav>
@@ -1643,7 +1827,7 @@ const github = "https://github.com/yukazakiri/koakademy"
             </li>
             <li>
               <a
-                href={github}
+                href={`${github}/blob/master/LICENSE.md`}
                 target="_blank"
                 rel="noreferrer"
                 class="text-ink-soft transition-colors hover:text-ink"
@@ -1666,8 +1850,6 @@ const github = "https://github.com/yukazakiri/koakademy"
   </footer>
 </Layout>
 <script>
-  import { copyToClipboard, flashCopied } from "@/lib/clipboard"
-
   const nav = document.querySelector(".site-nav")
   const onScroll = () => {
     if (nav) nav.classList.toggle("scrolled", window.scrollY > 4)
@@ -1687,39 +1869,4 @@ const github = "https://github.com/yukazakiri/koakademy"
     { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
   )
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el))
-
-  // --- Install command tabs & copy ---
-  /** @type {HTMLButtonElement[]} */
-  const installTabs = [...document.querySelectorAll(".install-tab")]
-  /** @type {HTMLButtonElement | null} */
-  const installCopy = document.querySelector(".install-copy")
-  /** @type {HTMLElement[]} */
-  const installPanels = [...document.querySelectorAll(".install-panel")]
-
-  /** @param {string} os */
-  const selectOs = (os) => {
-    for (const tab of installTabs) {
-      const active = tab.dataset.os === os
-      tab.setAttribute("aria-pressed", String(active))
-      tab.classList.toggle("install-tab-active", active)
-    }
-    for (const panel of installPanels) {
-      panel.hidden = panel.id !== `install-panel-${os}`
-    }
-  }
-
-  for (const tab of installTabs) {
-    tab.addEventListener("click", () => selectOs(tab.dataset.os || "linux"))
-  }
-
-  if (installCopy) {
-    installCopy.addEventListener("click", async () => {
-      const visible = installPanels.find((p) => !p.hidden)
-      /** @type {HTMLElement | null} */
-      const code = visible ? visible.querySelector("code") : null
-      const text = (code && code.innerText) || ""
-      if (!text) return
-      if (await copyToClipboard(text)) flashCopied(installCopy)
-    })
-  }
 </script>
