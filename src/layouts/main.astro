@@ -19,8 +19,8 @@ export interface Props {
 }
 
 const {
-  title = "KoAkademy — Open-source student information system",
-  description = "Open-source, self-hosted student information system — enrollment, academics, finance, and role-based portals. Built with Laravel, React, and PostgreSQL.",
+  title = "KoAkademy — Open-source student information system for colleges",
+  description = "Self-hosted student information system for colleges and universities: enrollment, classes, grades and tuition. Explore the Android preview or install KoAkademy.",
   canonicalPath,
   keywords = "KoAkademy, open-source school management, academic management software, self-hosted LMS, enrollment system, Laravel school platform, school administration, open source education platform",
   image = "/og.png",
@@ -72,7 +72,7 @@ const jsonLdRaw = JSON.stringify(jsonLd)
     <meta name="generator" content={Astro.generator} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f5f3ec" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.png" sizes="any" type="image/png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -146,15 +146,13 @@ const jsonLdRaw = JSON.stringify(jsonLd)
       hljs.configure({ ignoreUnescapedHTML: true })
 
       function highlightBlocks() {
-        document
-          .querySelectorAll("pre code")
-          .forEach((/** @type {HTMLElement} */ el) => {
-            try {
-              hljs.highlightElement(el)
-            } catch {
-              // Leave the block plain; highlighting is progressive enhancement.
-            }
-          })
+        document.querySelectorAll<HTMLElement>("pre code").forEach((el) => {
+          try {
+            hljs.highlightElement(el)
+          } catch {
+            // Leave the block plain; highlighting is progressive enhancement.
+          }
+        })
       }
 
       if (document.readyState === "loading") {
