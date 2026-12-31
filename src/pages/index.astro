@@ -201,27 +201,27 @@ const desktop = "https://github.com/koamishin/koakademy-desktop"
 
               <div class="min-w-0 self-end">
                 <p class="text-[14px] leading-relaxed text-ink-soft">
-                  The production installation guide explains the release assets
-                  and supported Docker deployment. Check that your chosen
-                  release includes the installer and checksum before
-                  downloading. For evaluation, use an isolated environment and
-                  sample data.
+                  Start with the local development setup and fictional data.
+                  For Linux deployment, check that a stable release includes
+                  the installer, image metadata and checksums. If its assets
+                  list contains only source archives, the packaged installer
+                  is not available yet.
                 </p>
                 <div class="mt-4 flex flex-wrap gap-3">
                   <a
-                    href="/koakademy/self-hosting/installation/"
+                    href={`${github}#try-koakademy-locally`}
                     class="rounded-lg bg-ink px-4 py-2.5 text-[13px] font-medium text-paper hover:bg-ink/85"
-                    >Installation guide</a
+                    >Try locally</a
                   >
                   <a
                     href={`${github}/releases`}
                     class="rounded-lg border border-line px-4 py-2.5 text-[13px] font-medium text-ink hover:border-ink/30"
-                    >Browse server releases</a
+                    >Check server release assets</a
                   >
                   <a
-                    href={`${github}#try-koakademy-locally`}
+                    href="/koakademy/self-hosting/installation/"
                     class="px-2 py-2.5 text-[13px] font-medium text-ink underline underline-offset-4"
-                    >Try locally</a
+                    >Linux installation guide</a
                   >
                 </div>
               </div>
@@ -489,9 +489,9 @@ const desktop = "https://github.com/koamishin/koakademy-desktop"
               your own infrastructure.
             </p>
             <a
-              href="/koakademy/self-hosting/installation/"
+              href={`${github}#try-koakademy-locally`}
               class="mt-4 inline-block font-medium text-ink underline underline-offset-4"
-              >Installation guide →</a
+              >Try locally →</a
             >
           </article>
           <article class="rounded-xl border border-line bg-paper p-6">
